@@ -1,0 +1,17 @@
+{
+  "id": "zad-almomen-app",
+  "name": "زاد مؤمن",
+  "short_name": "زاد مؤمن",
+  "description": "تطبيق زاد المؤمن — المصحف الشريف كاملاً بالرسم العثماني، مع أذكار الصباح والمساء والسبحة الإلكترونية بدون إنترنت. صُمّم وطُوّر بأيدٍ سورية، مجاني بالكامل وخالٍ من الإعلانات المزعجة.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

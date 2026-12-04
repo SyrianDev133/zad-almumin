@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>زاد مؤمن - القرآن الكريم الشامل</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b192c">
+    <style>
+        :root {
+            --bg-color: #0b192c;
+            --card-bg: #132743;
+            --text-color: #f8f9fa;
+            --sub-text: #a3b8cc;
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --gold: #eab308;
+            --gold-soft: rgba(234, 179, 8, 0.15);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --nav-bg: #081220;
+        }
+        body.light-theme {
+            --bg-color: #f3f6f4;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --sub-text: #64748b;
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --gold: #d97706;
+            --gold-soft: rgba(217, 119, 6, 0.12);
+            --border-color: #e2e8f0;
+            --nav-bg: #ffffff;
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: Tahoma, Arial, sans-serif; background-color: var(--bg-color); margin: 0; padding: 0 0 80px 0; color: var(--text-color); transition: background 0.3s, color 0.3s; }
+        header { background: linear-gradient(135deg, #081220, #132743); color: white; padding: 14px 18px; font-size: 20px; font-weight: bold; position: sticky; top: 0; border-bottom: 1px solid rgba(234, 179, 8, 0.25); box-shadow: 0 4px 12px rgba(0,0,0,0.25); z-index: 100; display: flex; justify-content: space-between; align-items: center; }
+        .header-brand { display: flex; align-items: center; gap: 8px; color: #eab308; }
+        .theme-btn { background: rgba(234, 179, 8, 0.15); border: 1px solid rgba(234, 179, 8, 0.4); color: #fde047; padding: 6px 14px; border-radius: 20px; font-size: 13px; cursor: pointer; font-weight: bold; }
+        .container { padding: 15px; max-width: 600px; margin: auto; }
+        .daily-ayah { background: linear-gradient(145deg, var(--card-bg), rgba(16, 185, 129, 0.08)); border: 1px solid rgba(234, 179, 8, 0.3); border-right: 4px solid var(--gold); padding: 16px; border-radius: 16px; margin-bottom: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+        .daily-title { font-size: 13px; color: var(--gold); font-weight: bold; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .copy-pill { background: var(--gold-soft); color: var(--gold); padding: 4px 10px; border-radius: 12px; font-size: 12px; cursor: pointer; }
+        .bookmark-banner { background: linear-gradient(135deg, #059669, #10b981); color: #fff; padding: 13px 16px; border-radius: 14px; margin-bottom: 14px; display: none; justify-content: space-between; align-items: center; cursor: pointer; font-weight: bold; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25); }
+        .section-label { font-size: 14px; font-weight: bold; color: var(--gold); margin: 6px 0 10px 0; display: flex; align-items: center; gap: 6px; }
+        .grid-menu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+        .grid-item { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; transition: transform 0.15s, border-color 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+        .grid-item:active { transform: scale(0.95); }
+        .grid-item.active { background: linear-gradient(145deg, rgba(16, 185, 129, 0.2), var(--card-bg)); border: 1.5px solid var(--primary); }
+        .grid-icon { font-size: 24px; margin-bottom: 6px; width: 42px; height: 42px; background: rgba(255, 255, 255, 0.04); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+        .grid-title { font-size: 12px; font-weight: bold; color: var(--text-color); line-height: 1.3; }
+        .grid-sub { font-size: 10px; color: var(--gold); margin-top: 2px; }
+        input { width: 100%; padding: 13px 15px; margin-bottom: 12px; border: 1px solid var(--border-color); border-radius: 12px; font-size: 15px; background: var(--card-bg); color: var(--text-color); outline: none; }
+        input:focus { border-color: var(--gold); }
+        .surah-card { background: var(--card-bg); padding: 14px 16px; margin-bottom: 10px; border-radius: 14px; border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1); cursor: pointer; }
+        .surah-num { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: white; width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+        .juz-header-bar { background: var(--card-bg); padding: 12px 15px; border-radius: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; border-right: 4px solid var(--gold); }
+        .reader-toolbar { display: flex; justify-content: space-between; align-items: center; background: var(--card-bg); padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border-color); margin-bottom: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.18); gap: 6px; position: sticky; top: 58px; z-index: 90; }
+        .tool-btn { background: var(--bg-color); color: var(--text-color); border: 1px solid var(--border-color); padding: 8px 13px; border-radius: 10px; font-size: 14px; cursor: pointer; font-weight: bold; }
+        .back-btn { background: #e11d48; color: white; border: none; padding: 8px 14px; border-radius: 10px; font-size: 14px; cursor: pointer; font-weight: bold; }
+        .save-btn { background: linear-gradient(135deg, #d97706, #eab308); color: #0b192c; border: none; padding: 8px 14px; border-radius: 10px; font-size: 14px; cursor: pointer; font-weight: bold; }
+        .ayah-box { background: var(--card-bg); padding: 22px 18px; border-radius: 16px; border: 1px solid var(--border-color); line-height: 2.5; font-size: 23px; text-align: justify; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+        .bismillah { text-align: center; color: var(--gold); font-weight: bold; font-size: 24px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); }
+        .ayah-span { cursor: pointer; border-radius: 6px; transition: background 0.2s; padding: 2px 0; }
+        .ayah-span:active, .ayah-span.selected { background: rgba(234, 179, 8, 0.22); }
+        .ayah-num { color: var(--gold); font-size: 0.8em; font-weight: bold; }
+        .ayah-action-bar { position: fixed; bottom: 80px; left: 15px; right: 15px; max-width: 570px; margin: auto; background: var(--card-bg); border: 2px solid var(--gold); border-radius: 14px; padding: 12px 14px; box-shadow: 0 8px 25px rgba(0,0,0,0.4); display: none; justify-content: space-between; align-items: center; z-index: 150; gap: 8px; }
+        .azkar-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 15px; }
+        .azkar-tab { padding: 12px 8px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-color); border-radius: 12px; font-weight: bold; font-size: 13px; cursor: pointer; }
+        .azkar-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .zikr-card { background: var(--card-bg); padding: 16px; border-radius: 14px; border: 1px solid var(--border-color); margin-bottom: 12px; cursor: pointer; border-right: 4px solid var(--primary); }
+        .zikr-text { font-size: 18px; line-height: 1.9; margin-bottom: 12px; }
+        .zikr-footer { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--sub-text); }
+        .zikr-count-badge { background: var(--primary); color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 15px; }
+        .tasbih-box { text-align: center; padding: 15px 10px; }
+        .tasbih-select { width: 100%; padding: 13px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-color); font-size: 16px; font-weight: bold; margin-bottom: 24px; text-align: center; }
+        .tasbih-circle { width: 210px; height: 210px; border-radius: 50%; background: linear-gradient(145deg, #059669, #10b981); color: white; border: 8px solid rgba(234, 179, 8, 0.35); margin: 0 auto 20px auto; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35); user-select: none; }
+        .tasbih-number { font-size: 54px; font-weight: bold; }
+        .tasbih-label { font-size: 15px; opacity: 0.95; margin-top: 5px; }
+        .tasbih-stats { display: flex; justify-content: space-around; background: var(--card-bg); border: 1px solid var(--border-color); padding: 16px; border-radius: 14px; margin-top: 20px; }
+        .reset-btn { background: #e11d48; color: white; border: none; padding: 11px 22px; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 16px; }
+        .names-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .name-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; padding: 14px 8px; text-align: center; }
+        .name-arabic { font-size: 18px; font-weight: bold; color: var(--gold); margin-bottom: 4px; }
+        .name-meaning { font-size: 11px; color: var(--sub-text); line-height: 1.4; }
+        .zakat-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 18px; }
+        .zakat-result { background: rgba(16, 185, 129, 0.12); border: 1px solid var(--primary); border-radius: 12px; padding: 15px; margin-top: 15px; text-align: center; display: none; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--nav-bg); display: flex; border-top: 1px solid var(--border-color); box-shadow: 0 -4px 15px rgba(0,0,0,0.25); z-index: 200; height: 68px; }
+        .nav-item { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; border: none; background: none; color: var(--sub-text); font-size: 12px; font-weight: bold; cursor: pointer; gap: 4px; }
+        .nav-item.active { color: var(--gold); }
+        .nav-icon { font-size: 21px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-brand"><span>🌙</span><span id="header-title">زاد مؤمن</span></div>
+    <button class="theme-btn" id="theme-toggle" onclick="toggleCustomTheme()">☀️ نهاري</button>
+</header>
+
+<div id="tab-quran">
+    <div class="container" id="surah-list-view">
+        <div class="daily-ayah">
+            <div class="daily-title"><span>✨ إشراقة آية اليوم</span><span class="copy-pill" onclick="copyDailyAyah()">نسخ 📋</span></div>
+            <div id="daily-ayah-text" style="font-size: 16px; line-height: 1.8;">﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا • إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾ [الشرح: 5-6]</div>
+        </div>
+        <div class="bookmark-banner" id="bookmark-card" onclick="openSavedSurah()">
+            <span id="bookmark-text">🔖 متابعة القراءة</span><span>متابعة ◄</span>
+        </div>
+        <div class="section-label">🕌 الأقسام والأدوات الإسلامية</div>
+        <div class="grid-menu">
+            <div class="grid-item active" id="f-all" onclick="setTypeFilter('all')"><div class="grid-icon">📖</div><div class="grid-title">السور</div><div class="grid-sub">114 سورة</div></div>
+            <div class="grid-item" id="f-juz" onclick="setTypeFilter('juz')"><div class="grid-icon">📑</div><div class="grid-title">الأجزاء</div><div class="grid-sub">30 جزءاً</div></div>
+            <div class="grid-item" id="f-meccan" onclick="setTypeFilter('meccan')"><div class="grid-icon">🕋</div><div class="grid-title">مكية</div><div class="grid-sub">سور مكية</div></div>
+            <div class="grid-item" id="f-medinan" onclick="setTypeFilter('medinan')"><div class="grid-icon">🕌</div><div class="grid-title">مدنية</div><div class="grid-sub">سور مدنية</div></div>
+            <div class="grid-item" onclick="switchTab('azkar')"><div class="grid-icon">🤲</div><div class="grid-title">الأذكار</div><div class="grid-sub">حصن المسلم</div></div>
+            <div class="grid-item" onclick="switchTab('tasbih')"><div class="grid-icon">📿</div><div class="grid-title">السبحة</div><div class="grid-sub">عدّاد الذكر</div></div>
+            <div class="grid-item" onclick="switchTab('names')"><div class="grid-icon">✨</div><div class="grid-title">أسماء الله</div><div class="grid-sub">99 اسماً</div></div>
+            <div class="grid-item" onclick="switchTab('zakat')"><div class="grid-icon">💰</div><div class="grid-title">الزكاة</div><div class="grid-sub">حاسبة فورية</div></div>
+        </div>
+        <input type="text" id="search" placeholder="🔍 ابحث عن اسم السورة..." onkeyup="filterSurahs()">
+        <div id="surahs-container"></div>
+    </div>
+    <div class="container" id="surah-read-view" style="display: none;">
+        <div class="reader-toolbar">
+            <button class="back-btn" onclick="goBack()">← رجوع</button>
+            <div>
+                <button class="tool-btn" onclick="changeFontSize(2)">A+</button>
+                <button class="tool-btn" onclick="changeFontSize(-2)">A-</button>
+            </div>
+            <button class="save-btn" onclick="saveBookmark()">🔖 حفظ</button>
+        </div>
+        <div style="text-align:center; font-size:12px; color:var(--sub-text); margin-bottom:8px;">💡 اضغط على أي آية لنسخها أو مشاركتها</div>
+        <div class="ayah-box" id="ayahs-container"></div>
+    </div>
+
+    <div class="ayah-action-bar" id="ayah-action-bar">
+        <span id="selected-ayah-label" style="font-weight:bold; font-size:14px; color:var(--gold);">آية مختارة</span>
+        <div style="display:flex; gap:6px;">
+            <button onclick="copySelectedAyah()" style="background:var(--primary); color:white; border:none; padding:8px 12px; border-radius:8px; font-weight:bold; cursor:pointer;">نسخ 📋</button>
+            <button onclick="shareSelectedAyah()" style="background:#0d6efd; color:white; border:none; padding:8px 12px; border-radius:8px; font-weight:bold; cursor:pointer;">مشاركة 📤</button>
+            <button onclick="closeAyahBar()" style="background:#6c757d; color:white; border:none; padding:8px 10px; border-radius:8px; font-weight:bold; cursor:pointer;">✕</button>
+        </div>
+    </div>
+</div>
+
+<div id="tab-azkar" style="display: none;">
+    <div class="container">
+        <div class="azkar-tabs">
+            <button class="azkar-tab active" id="az-morning" onclick="loadAzkar('morning')">أذكار الصباح</button>
+            <button class="azkar-tab" id="az-evening" onclick="loadAzkar('evening')">أذكار المساء</button>
+            <button class="azkar-tab" id="az-prayer" onclick="loadAzkar('prayer')">بعد الصلاة</button>
+            <button class="azkar-tab" id="az-khatm" onclick="loadAzkar('khatm')">دعاء الختم</button>
+        </div>
+        <div id="azkar-container"></div>
+    </div>
+</div>
+
+<div id="tab-tasbih" style="display: none;">
+    <div class="container tasbih-box">
+        <select class="tasbih-select" id="tasbih-phrase" onchange="resetCurrentTasbih()">
+            <option value="سُبْحَانَ اللَّهِ وَبِحَمْدِهِ">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</option>
+                 <option value="أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ</option>
+            <option value="اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ">اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ</option>
+            <option value="لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ">لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ</option>
+            <option value="سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ">الباقيات الصالحات</option>
+        </select>
+        <div class="tasbih-circle" onclick="incrementTasbih()">
+            <div class="tasbih-number" id="tasbih-count">0</div>
+            <div class="tasbih-label">اضغط للتسبيح</div>
+        </div>
+        <div class="tasbih-stats">
+            <div><div style="font-size: 13px; color: var(--sub-text);">الدورة (من 33)</div><div style="font-size: 20px; font-weight: bold; color: var(--gold);" id="tasbih-round">0 / 33</div></div>
+            <div><div style="font-size: 13px; color: var(--sub-text);">المجموع الكلي المحفوظ</div><div style="font-size: 20px; font-weight: bold; color: var(--primary);" id="tasbih-total">0</div></div>
+        </div>
+        <button class="reset-btn" onclick="resetCurrentTasbih()">تصفير العداد الحالي ↻</button>
+    </div>
+</div>
+
+<div id="tab-names" style="display: none;">
+    <div class="container">
+        <div class="section-label">✨ أسماء الله الحسنى</div>
+        <div class="names-grid" id="names-container"></div>
+    </div>
+</div>
+
+<div id="tab-zakat" style="display: none;">
+    <div class="container">
+        <div class="zakat-card">
+            <div class="section-label" style="margin-top:0;">💰 حاسبة زكاة المال (2.5%)</div>
+            <p style="font-size:13px; color:var(--sub-text); line-height:1.6;">أدخل إجمالي المدخرات النقدية أو قيمة الذهب والفضة التي حال عليها الحول:</p>
+            <input type="number" id="zakat-amount" placeholder="أدخل المبلغ الإجمالي هنا...">
+            <button onclick="calculateZakat()" style="background:var(--primary); color:white; border:none; padding:12px; border-radius:10px; font-weight:bold; font-size:15px; width:100%; cursor:pointer;">احسب قيمة الزكاة</button>
+            <div class="zakat-result" id="zakat-result">
+                <div style="font-size:13px; color:var(--sub-text);">مقدار الزكاة الواجب إخراجها:</div>
+                <div id="zakat-value" style="font-size:26px; font-weight:bold; color:var(--gold); margin-top:5px;">0</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="tab-support" style="display: none;">
+    <div class="container" style="text-align: center;">
+        <div class="daily-ayah" style="border-right: none; border-top: 4px solid var(--gold); padding: 20px;">
+            <div style="font-size: 40px; margin-bottom: 10px;">🤲💚</div>
+            <h3 style="margin: 0 0 10px 0; color: var(--gold);">ساهم في استمرار تطبيق زاد مؤمن</h3>
+            <p style="font-size: 14px; line-height: 1.8; color: var(--sub-text); margin-bottom: 20px;">هذا التطبيق مجاني بالكامل وخالٍ من الإعلانات المزعجة ليبقى مريحاً للقراءة والذكر. مساهمتك المادية تذهب مباشرة لدعم المطور وتغطية تكاليف التطوير والاستمرار.</p>
+            <div style="background: var(--bg-color); padding: 15px; border-radius: 12px; border: 1px dashed var(--gold); margin-bottom: 16px;">
+                <div style="font-weight: bold; font-size: 15px; margin-bottom: 8px;">💳 التحويل عبر شام كاش (Sham Cash)</div>
+                <div id="shamcash-id" style="font-family: monospace; font-size: 14px; font-weight: bold; color: var(--gold); background: var(--card-bg); padding: 10px; border-radius: 8px; margin-bottom: 12px; word-break: break-all;">f1161e57bd3d02b3e1375f7e0dab2224</div>
+                <button onclick="copyShamCash()" style="background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; width: 100%;">نسخ رقم الحساب 📋</button>
+            </div>
+            <div style="background: var(--bg-color); padding: 15px; border-radius: 12px; border: 1px solid var(--border-color);">
+                <div style="font-weight: bold; font-size: 15px; margin-bottom: 8px;">🌟 شارك التطبيق واكسب الأجر</div>
+                <p style="font-size: 13px; color: var(--sub-text); margin: 0 0 12px 0;">الدال على الخير كفاعله.. انشر التطبيق بين أهلك وأصدقائك ليعم النفع.</p>
+                <button onclick="shareApp()" style="background: #0d6efd; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; width: 100%;">مشاركة رابط التطبيق 📲</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<nav class="bottom-nav">
+    <button class="nav-item active" id="nav-quran" onclick="switchTab('quran')"><span class="nav-icon">📖</span><span>المصحف</span></button>
+    <button class="nav-item" id="nav-azkar" onclick="switchTab('azkar')"><span class="nav-icon">🤲</span><span>الأذكار</span></button>
+    <button class="nav-item" id="nav-tasbih" onclick="switchTab('tasbih')"><span class="nav-icon">📿</span><span>السبحة</span></button>
+    <button class="nav-item" id="nav-support" onclick="switchTab('support')"><span class="nav-icon">❤️</span><span>ادعمنا</span></button>
+</nav>
+<script src="chapters.js"></script>
+<script src="uthmani.js"></script>
+<script src="quran.js"></script>
+<script>
+    const allahNames = [
+        {n:"الرَّحْمَنُ",m:"كثير الرحمة"},{n:"الرَّحِيمُ",m:"الراحم بعباده"},{n:"الْمَلِكُ",m:"المتصرف في ملكه"},{n:"الْقُدُّوسُ",m:"المنزه عن كل نقص"},
+        {n:"السَّلَامُ",m:"الناشر للسلام"},{n:"الْمُؤْمِنُ",m:"المصدق لرسله"},{n:"الْمُهَيْمِنُ",m:"الرقيب الحافظ"},{n:"الْعَزِيزُ",m:"القوي الغالب"},
+        {n:"الْجَبَّارُ",m:"جابر القلوب المنكسرة"},{n:"الْمُتَكَبِّرُ",m:"المتعالي عن صفات الخلق"},{n:"الْخَالِقُ",m:"المبدع للكون"},{n:"الْبَارِئُ",m:"خالق الخلق بلا مثال"},
+        {n:"الْمُصَوِّرُ",m:"معطي كل شيء صورته"},{n:"الْغَفَّارُ",m:"كثير المغفرة"},{n:"الْقَهَّارُ",m:"الغالب لكل شيء"},{n:"الْوَهَّابُ",m:"كثير العطاء بلا عوض"},
+        {n:"الرَّزَّاقُ",m:"المتكفل بأرزاق الخلق"},{n:"الْفَتَّاحُ",m:"فاتح أبواب الرحمة"},{n:"الْعَلِيمُ",m:"المحيط بكل شيء علماً"},{n:"الْقَابِضُ",m:"قابض الأرواح والأرزاق"},
+        {n:"الْبَاسِطُ",m:"موسع الرزق والرحمة"},{n:"الْخَافِضُ",m:"خافض الجبارين"},{n:"الرَّافِعُ",m:"رافع المؤمنين"},{n:"الْمُعِزُّ",m:"واهب العزة لمن يشاء"},
+        {n:"الْمُذِلُّ",m:"مذل الطغاة"},{n:"السَّمِيعُ",m:"سامع كل صوت"},{n:"الْبَصِيرُ",m:"المبصر لكل شيء"},{n:"الْحَكَمُ",m:"الحاكم العدل"},
+        {n:"الْعَدْلُ",m:"المنزه عن الظلم"},{n:"اللَّطِيفُ",m:"البر الرفيق بعباده"},{n:"الْخَبِيرُ",m:"العالم ببواطن الأمور"},{n:"الْحَلِيمُ",m:"الصبور الذي لا يعجل بالعقوبة"},
+        {n:"الْعَظِيمُ",m:"ذو العظمة والجلال"},{n:"الْغَفُورُ",m:"ساتر الذنوب وغافرها"},{n:"الشَّكُورُ",m:"المثيب على القليل بالكثير"},{n:"الْعَلِيُّ",m:"المرتفع فوق خلقه"},
+        {n:"الْكَبِيرُ",m:"الأكبر من كل شيء"},{n:"الْحَفِيظُ",m:"حافظ الكون والعباد"},{n:"الْمُقِيتُ",m:"خالق الأقوات وموصلها"},{n:"الْحَسِيبُ",m:"الكافي والمحاسب"},
+        {n:"الْجَلِيلُ",m:"عظيم القدر والصفات"},{n:"الْكَرِيمُ",m:"كثير الخير والجود"},{n:"الرَّقِيبُ",m:"المطلع على كل شيء"},{n:"الْمُجِيبُ",m:"مجيب دعوة الداعين"},
+        {n:"الْوَاسِعُ",m:"الذي وسعت رحمته كل شيء"},{n:"الْحَكِيمُ",m:"المتقن لتدبير الأمور"},{n:"الْوَدُودُ",m:"المحب لعباده الصالحين"},{n:"الْمَجِيدُ",m:"واسع الكرم والمجد"},
+        {n:"الْبَاعِثُ",m:"باعث الخلق يوم القيامة"},{n:"الشَّهِيدُ",m:"الحاضر المطلع على كل شيء"},{n:"الْحَقُّ",m:"الثابت الذي لا يزول"},{n:"الْوَكِيلُ",m:"الكفيل بأمور المتوكلين"},
+        {n:"الْقَوِيُّ",m:"صاحب القدرة التامة"},{n:"الْمَتِينُ",m:"شديد القوة"},{n:"الْوَلِيُّ",m:"ناصر المؤمنين ومتوليهم"},{n:"الْحَمِيدُ",m:"المستحق لكل حمد"},
+        {n:"الْمُحْصِي",m:"المحيط بعدد كل شيء"},{n:"الْمُبْدِئُ",m:"منشئ الخلق من العدم"},{n:"الْمُعِيدُ",m:"معيد الخلق بعد الموت"},{n:"الْمُحْيِي",m:"واهب الحياة"},
+        {n:"الْمُمِيتُ",m:"مقدر الموت"},{n:"الْحَيُّ",m:"الدائم الباقي بلا زوال"},{n:"الْقَيُّومُ",m:"القائم بنفسه والمقيم لغيره"},{n:"الْوَاجِدُ",m:"الغني الذي لا يفتقر"},
+        {n:"الْمَاجِدُ",m:"ذو الشرف والعظمة"},{n:"الْوَاحِدُ",m:"المتفرد في ذاته وصفاته"},{n:"الْأَحَدُ",m:"الفرد الذي لا شريك له"},{n:"الصَّمَدُ",m:"المقصود في الحوائج"},
+        {n:"الْقَادِرُ",m:"المتمكن من كل شيء"},{n:"الْمُقْتَدِرُ",m:"التام القدرة"},{n:"الْمُقَدِّمُ",m:"مقدم من يشاء بفضله"},{n:"الْمُؤَخِّرُ",m:"مؤخر من يشاء بحكمته"},
+        {n:"الْأَوَّلُ",m:"السابق لكل شيء"},{n:"الْآخِرُ",m:"الباقي بعد فناء كل شيء"},{n:"الظَّاهِرُ",m:"الظاهر بآياته وقدرته"},{n:"الْبَاطِنُ",m:"المحتجب عن الأبصار"},
+        {n:"الْوَالِي",m:"المالك المتصرف في الكون"},{n:"الْمُتَعَالِي",m:"المنزه عن صفات المخلوقين"},{n:"الْبَرُّ",m:"كثير الإحسان والعطاء"},{n:"التَّوَّابُ",m:"قابل التوبة عن عباده"},
+        {n:"الْمُنْتَقِمُ",m:"المعاقب للظالمين"},{n:"الْعَفُوُّ",m:"الماحي للذنوب"},{n:"الرَّؤُوفُ",m:"شديد الرحمة والرأفة"},{n:"مَالِكُ الْمُلْكِ",m:"المتصرف في ملكه كيف يشاء"},
+        {n:"ذُو الْجَلَالِ وَالْإِكْرَامِ",m:"صاحب العظمة والفضل"},{n:"الْمُقْسِطُ",m:"العادل في حكمه"},{n:"الْجَامِعُ",m:"جامع الناس ليوم الحساب"},{n:"الْغَنِيُّ",m:"المستغني عن كل ما سواه"},
+        {n:"الْمُغْنِي",m:"مغني من يشاء من عباده"},{n:"الْمَانِعُ",m:"الحافظ والمانع للضرر"},{n:"الضَّارُّ",m:"المقدر للضر بحكمته"},{n:"النَّافِعُ",m:"موصل النفع والخير"},
+        {n:"النُّورُ",m:"هادي السماوات والأرض"},{n:"الْهَادِي",m:"المرشد لطريق الحق"},{n:"الْبَدِيعُ",m:"المبدع بلا مثال سابق"},{n:"الْبَاقِي",m:"الدائم الذي لا يفنى"},
+        {n:"الْوَارِثُ",m:"الباقي بعد فناء الخلق"},{n:"الرَّشِيدُ",m:"المرشد للصواب"},{n:"الصَّبُورُ",m:"الذي لا يعاجل العصاة بالعقوبة"}
+    ];
+
+    function toggleCustomTheme() {
+        document.body.classList.toggle('light-theme');
+        const isLight = document.body.classList.contains('light-theme');
+        localStorage.setItem('customLightTheme', isLight);
+        document.getElementById('theme-toggle').innerText = isLight ? '🌙 كحلي' : '☀️ نهاري';
+    }
+    if (localStorage.getItem('customLightTheme') === 'true') {
+        document.body.classList.add('light-theme');
+        document.getElementById('theme-toggle').innerText = '🌙 كحلي';
+    }
+
+    const origSwitchTab = switchTab;
+    switchTab = function(tab) {
+        ['tab-quran','tab-azkar','tab-tasbih','tab-names','tab-zakat','tab-support'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.display = (id === 'tab-' + tab) ? 'block' : 'none';
+        });
+        document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+        const navBtn = document.getElementById('nav-' + tab);
+        if (navBtn) navBtn.classList.add('active');
+
+        if (tab === 'names') {
+            document.getElementById('header-title').innerText = 'أسماء الله الحسنى';
+            const box = document.getElementById('names-container');
+            if (!box.innerHTML) {
+                box.innerHTML = allahNames.map(item => `<div class="name-card"><div class="name-arabic">${item.n}</div><div class="name-meaning">${item.m}</div></div>`).join('');
+            }
+        } else if (tab === 'zakat') {
+            document.getElementById('header-title').innerText = 'حاسبة الزكاة';
+        } else {
+            origSwitchTab(tab);
+        }
+    };
+
+    const origSetFilter = setTypeFilter;
+    setTypeFilter = function(type) {
+        document.querySelectorAll('.grid-item').forEach(b => b.classList.remove('active'));
+        const activeBox = document.getElementById('f-' + type);
+        if (activeBox) activeBox.classList.add('active');
+        origSetFilter(type);
+    };
+
+    function calculateZakat() {
+        const amt = parseFloat(document.getElementById('zakat-amount').value);
+        if (!amt || amt <= 0) { alert('الرجاء إدخال مبلغ صحيح'); return; }
+        const zakat = (amt * 0.025).toFixed(2);
+        document.getElementById('zakat-value').innerText = zakat;
+        document.getElementById('zakat-result').style.display = 'block';
+    }
+    displaySurahs = function(chapters) {
+        const container = document.getElementById('surahs-container');
+        container.innerHTML = chapters.map(ch => `
+            <div class="surah-card" onclick="openSurah(${ch.id}, 1)">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="surah-num">${ch.id}</div>
+                    <div>
+                        <div style="font-weight:bold; font-size:18px;">سورة ${ch.name}</div>
+                        <div style="font-size:13px; color:var(--sub-text);">${ch.type === 'meccan' ? 'مكية' : 'مدنية'} • ${ch.total_verses} آية</div>
+                    </div>
+                </div>
+                <span style="color:var(--primary); font-weight:bold;">اقرأ ◄</span>
+            </div>
+        `).join('');
+    };
+    displaySurahs(allChapters);
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js');
+    }
+</script>
+</body>
+</html>
