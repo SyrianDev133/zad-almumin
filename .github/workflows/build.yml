@@ -17,14 +17,11 @@ jobs:
         with:
           node-version: 20
 
-      - name: Setup Java 17
+      - name: Setup Java 21
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+          java-version: '21'
 
       - name: Prepare Web Assets & Capacitor
         run: |
@@ -52,8 +49,9 @@ jobs:
           cd android
           keytool -genkey -v -keystore release.keystore -alias zadalmumin -keyalg RSA -keysize 2048 -validity 10000 -storepass SyrianDev2026 -keypass SyrianDev2026 -dname "CN=Syrian Dev, OU=Mobile, O=SyrianDev, L=Aleppo, S=Aleppo, C=SY"
           ./gradlew assembleRelease
-          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -n 1)/zipalign -v -p 4 app/build/outputs/apk/release/app-release-unsigned.apk ZadAlMumin-aligned.apk
-          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -n 1)/apksigner sign --ks release.keystore --ks-pass pass:SyrianDev2026 --key-pass pass:SyrianDev2026 --out ZadAlMumin-v1.1.apk ZadAlMumin-aligned.apk
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | tail -n 1)
+          $BUILD_TOOLS/zipalign -v -p 4 app/build/outputs/apk/release/app-release-unsigned.apk ZadAlMumin-aligned.apk
+          $BUILD_TOOLS/apksigner sign --ks release.keystore --ks-pass pass:SyrianDev2026 --key-pass pass:SyrianDev2026 --out ZadAlMumin-v1.1.apk ZadAlMumin-aligned.apk
 
       - name: Upload Clean APK
         uses: actions/upload-artifact@v4
