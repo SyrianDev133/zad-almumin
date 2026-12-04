@@ -17,22 +17,22 @@ jobs:
         with:
           node-version: 20
 
-      - name: Setup Java 21
+      - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '21'
+          java-version: '17'
 
       - name: Prepare Web Assets & Capacitor
         run: |
           mkdir -p www
           cp index.html chapters.js uthmani.js quran.js manifest.json sw.js icon.png favicon.svg www/
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "زاد مؤمن" "com.syriandev.zadalmumin" --web-dir www
           npx cap add android
 
-      - name: Set App Icon & Splash Color
+      - name: Set App Icon & Version
         run: |
           for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
             mkdir -p android/app/src/main/res/$dir
